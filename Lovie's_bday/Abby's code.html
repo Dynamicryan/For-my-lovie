@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Lovie ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root { --primary: #ff4d6d; --secondary: #ff758f; --glass: rgba(255, 255, 255, 0.08); }
+        body, html { margin: 0; padding: 0; background: #1a0508; color: white; font-family: 'Playfair Display', serif; overflow-x: hidden; scroll-behavior: smooth; }
+        
+        #canvas-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+        /* --- LOCK SCREEN --- */
+        #gate { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, #3d0a14 0%, #000 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; text-align: center; transition: 1s; }
+        .heart-btn { font-size: 80px; background: none; border: none; cursor: pointer; animation: heartbeat 1.2s infinite; filter: drop-shadow(0 0 10px var(--primary)); }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        #timer { font-family: monospace; font-size: 1.2rem; margin-top: 20px; color: #ffb5c2; }
+
+        /* --- CONTENT --- */
+        #content { display: none; padding-bottom: 100px; text-align: center; }
+        .step-section { min-height: 60vh; display: none; padding: 40px 20px; background: var(--glass); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); margin: 20px; border-radius: 25px; }
+        .visible { display: block !important; opacity: 1 !important; animation: fadeIn 1s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- PHOTO CARDS (THE FIX) --- */
+        .gallery { display: flex; flex-direction: column; gap: 30px; align-items: center; margin: 30px 0; }
+        .photo-card { width: 95%; max-width: 350px; background: rgba(0, 0, 0, 0.5); border-radius: 20px; border: 2px solid var(--primary); overflow: hidden; display: flex; flex-direction: column; }
+        .photo-card img { width: 100%; height: 350px; object-fit: cover; display: block; }
+        .caption { padding: 20px; font-family: 'Dancing Script', cursive; font-size: 1.4rem; color: #ffb5c2; line-height: 1.4; background: rgba(255, 77, 109, 0.05); }
+
+        .btn-lit { background: linear-gradient(45deg, var(--primary), var(--secondary)); border: none; padding: 15px 40px; color: white; font-size: 1.1rem; border-radius: 50px; cursor: pointer; margin-top: 25px; font-weight: bold; }
+        .letter { max-width: 85%; margin: 30px auto; padding: 25px; background: #fffcfc; color: #2d0a10; border-radius: 15px; border-left: 8px solid var(--primary); font-size: 1.1rem; line-height: 1.6; text-align: left; }
+        
+        #bear { width: 100px; position: fixed; bottom: 15px; right: 15px; z-index: 1000; display: none; animation: dance 1.5s infinite alternate; }
+        @keyframes dance { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-bg"></canvas>
+    
+    <audio id="bgMusic" loop preload="auto">
+        <source src="Gym_Class_Heroes__Stereo_Hearts_ft._Adam_Levine_[OFFICIAL_VIDEO](128k).mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="gate">
+        <button class="heart-btn" onclick="tryOpen()">❤️</button>
+        <div style="font-family: 'Dancing Script'; font-size: 1.5rem; color: var(--primary);">Tap to begin, Lovie</div>
+        <div id="timer">Loading...</div>
+    </div>
+
+    <img src="My dancing bear gift.gif" id="bear">
+
+    <div id="content">
+        <section id="step1" class="step-section visible">
+            <h1 style="font-family: 'Pacifico'; font-size: 3rem; color: var(--primary);">Happy Bday Lovie</h1>
+            <p style="font-family: 'Dancing Script'; font-size: 2rem;">Today is all about celebrating you...</p>
+            <button class="btn-lit" onclick="nextStep('step2')">Start Celebration ✨</button>
+        </section>
+
+        <section id="step2" class="step-section">
+            <h1 style="font-family: 'Dancing Script'; font-size: 3rem; color: var(--primary);">Our Memories 📸</h1>
+            <div class="gallery">
+                <div class="photo-card"><img src="IMG-20251223-WA0007.jpg"><div class="caption">The moment I realized you were my someone. ❤️</div></div>
+                <div class="photo-card"><img src="pic2.jpg"><div class="caption">That smile is my favorite place in the world😝.</div></div>
+                <div class="photo-card"><img src="pic3.jpg"><div class="caption">Thank you for being my peace, Lovie💖.</div></div>
+                <div class="photo-card"><img src="pic4.jpg"><div class="caption">Every day with you is a new favorite memory😚.</div></div>
+                <div class="photo-card"><img src="pic5.jpg"><div class="caption">You are more than enough, always😍.</div></div>
+                <div class="photo-card"><img src="pic6.jpg"><div class="caption">Happy Birthday, my Queen. I'm never leaving. 🎂</div></div>
+            </div>
+            <button class="btn-lit" onclick="nextStep('step3')">Read My Letter 💌</button>
+        </section>
+
+        <section id="step3" class="step-section">
+            <div class="letter">
+                <p>My Dearest <strong>Lovie</strong>,</p>
+                <p>I built this because you deserve something as unique as you are. You are my peace, my motivation, and my best friend.</p>
+                <p>You can disturb me for as long as you want but i'm never going to leave you. 😚 My sweet cupcake😝 I am right here by your side.</p>
+                <p style="text-align: right; font-weight: bold; font-family: 'Dancing Script'; font-size: 1.8rem; color: var(--primary);">Always Yours, <br> [meatball😝]</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const bdayDate = new Date("April 22, 2026 00:00:00").getTime();
+        const adminCode = "2026"; 
+
+        setInterval(() => {
+            const distance = bdayDate - new Date().getTime();
+            document.getElementById("timer").innerHTML = distance > 0 ? 
+                Math.floor(distance/86400000)+"d "+Math.floor((distance%86400000)/3600000)+"h "+Math.floor((distance%3600000)/60000)+"m "+Math.floor((distance%60000)/1000)+"s" : "TAP THE HEART!";
+        }, 1000);
+
+        function tryOpen() {
+            const now = new Date().getTime();
+            if (now >= bdayDate) { revealSurprise(); } 
+            else { 
+                const entry = prompt("Locked until April 22nd. Admin?");
+                if (entry === adminCode) revealSurprise(); 
+            }
+        }
+
+        function revealSurprise() {
+            const music = document.getElementById('bgMusic');
+            
+            // This is the specific part you asked for (64 seconds in)
+            const startTime = 64; 
+
+            const startMusic = () => {
+                music.currentTime = startTime;
+                music.play().catch(e => console.log("Audio play failed", e));
+            };
+
+            // Force jump to the lyric "I only pray you never leave me behind..."
+            if (music.readyState >= 3) {
+                startMusic();
+            } else {
+                music.addEventListener('canplay', startMusic, { once: true });
+                music.load();
+            }
+
+            confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+            document.getElementById('gate').style.opacity = '0';
+            setTimeout(() => { 
+                document.getElementById('gate').style.display = 'none'; 
+                document.getElementById('content').style.display = 'block';
+                document.getElementById('bear').style.display = 'block';
+                setTimeout(() => document.getElementById('content').style.opacity = '1', 100);
+            }, 1000);
+        }
+
+        function nextStep(id) {
+            const next = document.getElementById(id);
+            next.classList.add('visible');
+            setTimeout(() => next.scrollIntoView({ behavior: 'smooth' }), 200);
+        }
+    </script>
+</body>
+</html>
